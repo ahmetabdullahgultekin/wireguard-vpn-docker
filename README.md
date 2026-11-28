@@ -29,7 +29,7 @@ Client (Phone/PC)              VPS (Docker Host)
 
 ## Status
 
-The repository contains one deployment file, `docker-compose.prod.yml`, and an environment template, `.env.example`; no application sources or scripts are tracked.
+The repository's only deployment artifact is `docker-compose.prod.yml`, with `.env.example` as the environment template; no application sources or scripts are tracked.
 
 - The `wg-easy` service runs the image `ghcr.io/wg-easy/wg-easy:latest`. The tag is not pinned to a version or digest, so `docker compose pull` picks up whatever `latest` currently points to.
 - The service publishes `${WG_PORT:-51820}` over UDP and stores WireGuard state in `./data`, mounted at `/etc/wireguard`.

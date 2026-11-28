@@ -27,6 +27,17 @@ Client (Phone/PC)              VPS (Docker Host)
 - **Auto-HTTPS** via Traefik + Let's Encrypt for the management interface
 - **~50-80MB RAM** footprint (WireGuard runs in kernel space)
 
+## Status
+
+The repository contains one deployment file, `docker-compose.prod.yml`, and an environment template, `.env.example`; no application sources or scripts are tracked.
+
+- The `wg-easy` service runs the image `ghcr.io/wg-easy/wg-easy:latest`. The tag is not pinned to a version or digest, so `docker compose pull` picks up whatever `latest` currently points to.
+- The service publishes `${WG_PORT:-51820}` over UDP and stores WireGuard state in `./data`, mounted at `/etc/wireguard`.
+- The web UI port `51821` is not published on the host. Traefik reaches it over the external `proxy` network, using the `websecure` entrypoint and the `letsencrypt` certificate resolver.
+- The container is limited to 128 MB of memory with a 64 MB reservation.
+- Every variable in `.env.example` is wired into the compose file: `WG_HOST`, `PASSWORD_HASH`, `WG_PORT`, `WG_DEFAULT_DNS`, `WG_ALLOWED_IPS`, `WG_PERSISTENT_KEEPALIVE`, `WG_DEFAULT_ADDRESS` and `WG_MTU`.
+- The Traefik router host is hardcoded in the compose file rather than read from `.env.prod`, so deploying under a different domain requires editing that label; the quick start's DNS step uses `vpn.yourdomain.com` as the example.
+
 ## Prerequisites
 
 - A VPS with Docker and Docker Compose
@@ -116,6 +127,11 @@ All configuration is in `.env.prod`. See `.env.example` for available options.
 ## Traefik Integration
 
 The `docker-compose.prod.yml` includes Traefik labels for automatic HTTPS routing. If you use a different reverse proxy, remove the `labels` section and expose port 51821 directly (not recommended for production).
+
+## Upstream Documentation
+
+- wg-easy: [github.com/wg-easy/wg-easy](https://github.com/wg-easy/wg-easy) — source of the `ghcr.io/wg-easy/wg-easy` image and of the `WG_*`, `PASSWORD_HASH` and `UI_*` environment variables used in the compose file.
+- Traefik: [doc.traefik.io/traefik](https://doc.traefik.io/traefik/) — documentation for the reverse proxy that terminates HTTPS and routes the web UI.
 
 ## Without Traefik
 

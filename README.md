@@ -130,8 +130,8 @@ The `docker-compose.prod.yml` includes Traefik labels for automatic HTTPS routin
 
 ## Upstream Documentation
 
-- wg-easy: [github.com/wg-easy/wg-easy](https://github.com/wg-easy/wg-easy) — source of the `ghcr.io/wg-easy/wg-easy` image and of the `WG_*`, `PASSWORD_HASH` and `UI_*` environment variables used in the compose file.
-- Traefik: [doc.traefik.io/traefik](https://doc.traefik.io/traefik/) — documentation for the reverse proxy that terminates HTTPS and routes the web UI.
+- wg-easy: [github.com/wg-easy/wg-easy](https://github.com/wg-easy/wg-easy) - source of the `ghcr.io/wg-easy/wg-easy` image and of the `WG_*`, `PASSWORD_HASH` and `UI_*` environment variables used in the compose file.
+- Traefik: [doc.traefik.io/traefik](https://doc.traefik.io/traefik/) - documentation for the reverse proxy that terminates HTTPS and routes the web UI.
 
 ## Without Traefik
 
